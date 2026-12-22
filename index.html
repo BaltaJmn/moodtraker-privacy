@@ -125,7 +125,7 @@
 <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <p class="lede">MoodTraker is a mood tracker: one square per day, a whole year on one screen.</p>
 <p>Get MoodTraker on the <a href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-home&amp;mt=8">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dmood.baltajmn.dev%26utm_medium%3Dweb%26utm_campaign%3Dweb-home">Google Play</a>.</p>
-<p class="updated">Last updated: 17 November 2026</p>
+<p class="updated">Last updated: 22 December 2026</p>
 <p class="nav"><a href="#es">Español</a><a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a></p>
 
 <div class="box">
@@ -135,7 +135,8 @@ of them, with one exception that you choose and can switch off at any time: if y
 account to see your friends' mood and let them see yours, the face and the colour of the days you
 choose to share are kept on our server for a day or two. Notes, tags, photos and the names of your
 moods never leave your phone. Uninstalling the app deletes your files; deleting your account deletes
-what is on the server.</p>
+what is on the server. From version 1.21 the free version shows ads from Google; the ads software
+never receives your moods, notes, tags, photos, sleep or steps, and Pro removes the ads.</p>
 </div>
 
 <h2>What stays on your device</h2>
@@ -195,8 +196,7 @@ it off in Android's backup settings.</p>
 <h2>What leaves your device</h2>
 
 <h3>Purchases</h3>
-<p>MoodTraker Pro can be bought in the app as a one-time purchase, a monthly plan or a yearly plan (the
-yearly plan may start with a free trial). Payments are processed by the store you
+<p>MoodTraker Pro can be bought in the app as a one-time purchase, a monthly plan or a yearly plan. Payments are processed by the store you
 installed it from, <strong>Google Play</strong> or the <strong>App Store</strong>. We never see or
 receive your card details, your billing address or any other payment information.</p>
 <p>To know whether a given installation has bought Pro, the app uses <strong>RevenueCat, Inc.</strong>
@@ -258,12 +258,48 @@ your account at any time from the app</strong> (Settings, Friends, Delete accoun
 hugs and shared days from the server at once; your moods stay on your phone. If you also use another app
 of ours with the same account, that app's account is kept until you delete it there.</p>
 
+<h3 id="ads">Ads (free version)</h3>
+<p>From version 1.21, the free version of MoodTraker shows ads from <strong>Google AdMob</strong>: a banner
+at the bottom of the home screen and, at most once a day, a full-screen ad when you go back to the home
+screen. <strong>MoodTraker Pro removes all of them.</strong> If you were already using MoodTraker before
+ads were added, you never see them; on a new installation they appear from the third day. MoodTraker asks
+Google to show only ads that are suitable for all ages (content rating G).</p>
+<p>When ads are shown, Google's ads software on your phone collects and receives the following, for
+advertising, analytics and to prevent fraud:</p>
+<ul>
+  <li>identifiers of your device, such as the advertising ID on Android. On iPhone, MoodTraker does not
+  ask to track you, so the advertising identifier (IDFA) is not available to it;</li>
+  <li>how you interact with the ads and the app;</li>
+  <li>diagnostic and performance information about the app and the ads software;</li>
+  <li>your approximate location, derived from your IP address.</li>
+</ul>
+<p><strong>MoodTraker never gives the ads software your moods, notes, tags, photos, voice notes, sleep or
+steps, nor uses them to choose an ad.</strong> On a day when you log a low mood the app simply shows no
+ads; that is decided on your phone, and Google is not told why. Google handles what it receives as an
+independent controller, under its own policies: see
+<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses
+information from sites or apps that use our services</a>. Google LLC is certified under the EU-US Data
+Privacy Framework (with its UK Extension and the Swiss-US framework); Google's terms add Standard
+Contractual Clauses where that does not apply. Google is the only ad network MoodTraker uses.</p>
+<p><strong>Consent in the European Economic Area, the United Kingdom and Switzerland.</strong> There,
+MoodTraker shows Google's consent form (Google User Messaging Platform) and does not request ads until you
+have answered it. You can change your choice at any time in <strong>Settings, Ad privacy options</strong>,
+which appears only where a form applies. Settings also has an option to <strong>report an inappropriate
+ad</strong>.</p>
+<p><strong>Contact with Google.</strong> For people who see ads, the consent software contacts Google when
+the app starts, to find out whether a form applies to you and to keep your choice up to date. Like any
+request to Google, this reveals your IP address and the app's details, also where no form is shown. The
+app also downloads a small settings file from mood.baltajmn.dev, which says whether ads are switched on;
+that request carries nothing about you beyond your IP address.</p>
+<p><strong>Android advertising ID.</strong> Google's ads software reads your advertising ID, which is why
+MoodTraker declares the normal permission "AD_ID". You can reset or delete the ID at any time in your
+phone's Android settings; apps then get a string of zeros instead of the ID.</p>
+
 <h3>Nothing else</h3>
-<p>MoodTraker contains no advertising SDK, no analytics SDK and no crash-reporting SDK. We do not
-build profiles, we do not use remarketing, and we do not sell or share personal information with
-anyone. The app reaches the network only to check your purchase status, to send the anonymous counters
-described above and, if you use it, to see and
-share your mood with friends.</p>
+<p>MoodTraker contains no analytics SDK and no crash-reporting SDK of our own. We do not build profiles
+and we do not sell your personal information for money. The app reaches the network only to check your
+purchase status, to send the anonymous counters described above, to show ads in the free version and, if
+you use it, to see and share your mood with friends.</p>
 
 <h2>Permissions the app asks for</h2>
 <div class="wrap">
@@ -271,7 +307,8 @@ share your mood with friends.</p>
   <tr><th>Permission</th><th>Why</th></tr>
   <tr><td>Notifications</td><td>To show the daily reminder you set, which is built on your device without any server; and, if you use friends, to tell you about friend requests and hugs.</td></tr>
   <tr><td>Run at startup</td><td>To put your reminder back after the phone reboots. Without it, reminders would silently stop.</td></tr>
-  <tr><td>Internet, network state</td><td>To check your purchase status and, if you use friends, to talk to our server.</td></tr>
+  <tr><td>Internet, network state</td><td>To check your purchase status, to load ads in the free version and, if you use friends, to talk to our server.</td></tr>
+  <tr><td>Advertising ID and ad services (Android)</td><td>Declared by Google's ads software, to show and measure ads in the free version. See <a href="#ads">Ads</a>.</td></tr>
   <tr><td>In-app billing</td><td>To offer the Pro purchase through Google Play.</td></tr>
   <tr><td>Wake lock, foreground service</td><td>Required by the library that keeps the home screen widget up to date.</td></tr>
   <tr><td>Microphone</td><td>To record a voice note on a day, only when you tap record.</td></tr>
@@ -313,7 +350,9 @@ account) in the app.</p>
 <p>Legal bases: performance of a contract (delivering the purchase you made, and the friends features
 when you choose to use them); your <strong>explicit consent</strong> (GDPR article 9(2)(a)) for the
 moods you share, which are health data, and which you can withdraw at any time; and our legitimate
-interest in preventing fraudulent restores and in acting on reports to keep friends safe. You also have the right to complain to your supervisory
+interest in preventing fraudulent restores and in acting on reports to keep friends safe. For ads, the
+legal basis in the European Economic Area, the United Kingdom and Switzerland is your consent, which you
+can withdraw in Settings. You also have the right to complain to your supervisory
 authority. In Spain, the <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección
 de Datos</a>.</p>
 
@@ -326,14 +365,17 @@ anonymous Pro-screen counters), and, only if you choose to share them, the
 colour, face and score of your moods, which California treats as sensitive personal information about
 health. The purpose is delivering the product you bought and, if you use it, the friends features; we
 do not use or disclose sensitive information for anything else.</p>
-<p>We have <strong>not</strong> sold or shared personal information, and we do not use it for
-cross-context behavioural advertising. We do not knowingly sell the personal information of anyone
+<p>We do <strong>not</strong> sell personal information for money. In the free version, the device
+identifiers and ad interactions that Google receives may count as "sharing" for cross-context behavioural
+advertising under California law. To opt out, delete the advertising ID in your Android settings; on
+iPhone the identifier is never available to the app. Your moods and health data are never shared for
+advertising. We do not knowingly sell the personal information of anyone
 under 16. You have the right to know, to delete, to correct, and not to be discriminated against for
 exercising those rights. Write to <a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a>.</p>
 
 <h2>Do Not Track</h2>
-<p>MoodTraker does not track you across apps or websites, so there is no tracking behaviour to change
-in response to a Do Not Track signal.</p>
+<p>MoodTraker does not respond to Do Not Track signals, which browsers send and apps do not receive. To
+limit ad personalisation, use the options described under <a href="#ads">Ads</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes with it. Changes that affect what leaves your
@@ -347,7 +389,7 @@ device will also be described in the app's release notes.</p>
 <h1 id="es">Política de privacidad de MoodTraker</h1>
 <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <p class="lede">MoodTraker es un registro de ánimo: un cuadrado por día, el año entero en una pantalla.</p>
-<p class="updated">Última actualización: 17 de noviembre de 2026</p>
+<p class="updated">Última actualización: 22 de diciembre de 2026</p>
 <p class="nav"><a href="#en">English</a><a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a></p>
 
 <div class="box">
@@ -357,7 +399,9 @@ excepción que eliges tú y que puedes apagar cuando quieras: si creas una cuent
 ánimo de tus amigos y que ellos vean el tuyo, la cara y el color de los días que decides compartir se
 guardan en nuestro servidor uno o dos días. Las notas, las etiquetas, las fotos y los nombres de tus
 ánimos no salen nunca de tu teléfono. Desinstalar la app borra tus ficheros; borrar tu cuenta borra lo
-que hay en el servidor.</p>
+que hay en el servidor. Desde la versión 1.21 la versión gratis muestra anuncios de Google; el software
+de anuncios no recibe nunca tus ánimos, notas, etiquetas, fotos, sueño ni pasos, y Pro quita los
+anuncios.</p>
 </div>
 
 <h2>Lo que se queda en tu dispositivo</h2>
@@ -417,8 +461,7 @@ acceder a ella. Se desactiva en los ajustes de copia de seguridad de Android.</p
 <h2>Lo que sale de tu dispositivo</h2>
 
 <h3>Compras</h3>
-<p>MoodTraker Pro se puede comprar en la app con un pago único, un plan mensual o un plan anual (el
-plan anual puede empezar con una prueba gratis). El pago lo procesa la tienda
+<p>MoodTraker Pro se puede comprar en la app con un pago único, un plan mensual o un plan anual. El pago lo procesa la tienda
 desde la que la instalaste, <strong>Google Play</strong> o la <strong>App Store</strong>. Nosotros no
 vemos ni recibimos los datos de tu tarjeta, tu dirección de facturación ni ningún otro dato de
 pago.</p>
@@ -479,12 +522,50 @@ servidor tu nombre, tus amigos, tus bloqueos, tus abrazos y tus días compartido
 tu teléfono. Si también usas otra app nuestra con la misma cuenta, la cuenta de esa app se conserva
 hasta que la borres allí.</p>
 
+<h3 id="anuncios">Anuncios (versión gratis)</h3>
+<p>Desde la versión 1.21, la versión gratis de MoodTraker muestra anuncios de <strong>Google
+AdMob</strong>: un banner abajo en la pantalla de inicio y, como mucho una vez al día, un anuncio a
+pantalla completa al volver a la pantalla de inicio. <strong>MoodTraker Pro los quita todos.</strong> Si ya
+usabas MoodTraker antes de que existieran los anuncios, no los ves nunca; en una instalación nueva
+aparecen a partir del tercer día. MoodTraker pide a Google que solo muestre anuncios aptos para todos los
+públicos (clasificación de contenido G).</p>
+<p>Cuando se muestran anuncios, el software de anuncios de Google en tu teléfono recoge y recibe lo
+siguiente, para publicidad, analítica y prevención del fraude:</p>
+<ul>
+  <li>identificadores de tu dispositivo, como el ID de publicidad en Android. En el iPhone MoodTraker no
+  pide permiso para seguirte, así que el identificador de publicidad (IDFA) no está disponible;</li>
+  <li>cómo interactúas con los anuncios y con la app;</li>
+  <li>información de diagnóstico y de rendimiento sobre la app y el software de anuncios;</li>
+  <li>tu ubicación aproximada, que se deduce de tu dirección IP.</li>
+</ul>
+<p><strong>MoodTraker nunca le da al software de anuncios tus ánimos, notas, etiquetas, fotos, notas de
+voz, sueño ni pasos, ni los usa para elegir un anuncio.</strong> El día que registras un ánimo bajo, la
+app simplemente no muestra anuncios; eso se decide en tu teléfono y a Google no se le dice por qué. Google
+trata lo que recibe como responsable independiente, con sus propias políticas: consulta
+<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">cómo usa Google la
+información de sitios o apps que usan sus servicios</a>. Google LLC está certificada en el Marco de
+Privacidad de Datos UE-EE. UU. (con su extensión para el Reino Unido y el marco Suiza-EE. UU.); los
+términos de Google añaden Cláusulas Contractuales Tipo donde eso no se aplica. Google es la única red de
+anuncios que usa MoodTraker.</p>
+<p><strong>Consentimiento en el Espacio Económico Europeo, el Reino Unido y Suiza.</strong> Allí,
+MoodTraker muestra el formulario de consentimiento de Google (Google User Messaging Platform) y no pide
+anuncios hasta que lo has respondido. Puedes cambiar tu elección cuando quieras en <strong>Ajustes,
+Privacidad de los anuncios</strong>, que solo aparece donde se aplica un formulario. En Ajustes también hay
+una opción para <strong>denunciar un anuncio inapropiado</strong>.</p>
+<p><strong>Contacto con Google.</strong> Para quien ve anuncios, el software de consentimiento contacta con
+Google al arrancar la app, para saber si te corresponde un formulario y mantener al día tu elección. Como
+cualquier petición a Google, eso le revela tu dirección IP y los datos de la app, también donde no se
+muestra ningún formulario. La app descarga además un pequeño fichero de ajustes de mood.baltajmn.dev, que
+dice si los anuncios están encendidos; esa petición no lleva nada tuyo aparte de tu dirección IP.</p>
+<p><strong>ID de publicidad de Android.</strong> El software de anuncios de Google lee tu ID de
+publicidad, por eso MoodTraker declara el permiso normal "AD_ID". Puedes restablecer o borrar el ID cuando
+quieras en los ajustes de Android de tu teléfono; las apps reciben entonces una cadena de ceros.</p>
+
 <h3>Nada más</h3>
-<p>MoodTraker no lleva SDK de publicidad, ni de analítica, ni de informes de fallos. No hacemos
-perfiles, no hacemos remarketing y no vendemos ni compartimos información personal con nadie. La app
-toca la red solo para comprobar el estado de tu compra, para enviar los contadores anónimos
-descritos arriba y, si lo usas, para ver y compartir tu ánimo con
-tus amigos.</p>
+<p>MoodTraker no lleva SDK de analítica ni de informes de fallos propios. No hacemos perfiles y no
+vendemos tu información personal por dinero. La app toca la red solo para comprobar el estado de tu
+compra, para enviar los contadores anónimos descritos arriba, para mostrar anuncios en la versión gratis
+y, si lo usas, para ver y compartir tu ánimo con tus amigos.</p>
 
 <h2>Permisos que pide la app</h2>
 <div class="wrap">
@@ -492,7 +573,8 @@ tus amigos.</p>
   <tr><th>Permiso</th><th>Para qué</th></tr>
   <tr><td>Notificaciones</td><td>Para mostrar el recordatorio diario que configures, que se construye en tu dispositivo sin ningún servidor; y, si usas amigos, para avisarte de solicitudes de amistad y abrazos.</td></tr>
   <tr><td>Ejecutar al iniciar</td><td>Para volver a poner tu recordatorio después de reiniciar el teléfono. Sin él, los recordatorios dejarían de sonar sin avisar.</td></tr>
-  <tr><td>Internet, estado de la red</td><td>Para comprobar el estado de tu compra y, si usas amigos, para hablar con nuestro servidor.</td></tr>
+  <tr><td>Internet, estado de la red</td><td>Para comprobar el estado de tu compra, para cargar anuncios en la versión gratis y, si usas amigos, para hablar con nuestro servidor.</td></tr>
+  <tr><td>ID de publicidad y servicios de anuncios (Android)</td><td>Los declara el software de anuncios de Google, para mostrar y medir anuncios en la versión gratis. Mira <a href="#anuncios">Anuncios</a>.</td></tr>
   <tr><td>Compras en la aplicación</td><td>Para ofrecer la compra de Pro a través de Google Play.</td></tr>
   <tr><td>Wake lock, servicio en primer plano</td><td>Los pide la biblioteca que mantiene al día el widget de la pantalla de inicio.</td></tr>
   <tr><td>Micrófono</td><td>Para grabar una nota de voz en un día, solo cuando pulsas grabar.</td></tr>
@@ -534,7 +616,8 @@ cuenta) en la app.</p>
 amigos cuando decides usarlas); tu <strong>consentimiento explícito</strong> (artículo 9.2.a del RGPD)
 para los ánimos que compartes, que son datos de salud y que puedes retirar cuando quieras; y nuestro
 interés legítimo en evitar restauraciones fraudulentas y en atender los reportes para mantener seguros a
-los amigos. También tienes derecho a reclamar ante tu autoridad
+los amigos. Para los anuncios, la base en el Espacio Económico Europeo, el Reino Unido y Suiza es tu
+consentimiento, que puedes retirar en Ajustes. También tienes derecho a reclamar ante tu autoridad
 de control. En España, la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección
 de Datos</a>.</p>
 
@@ -547,14 +630,17 @@ notificaciones de tu teléfono) e "información comercial" (tu historial de comp
 compartirlos, el color, la cara y la puntuación de tus ánimos, que California trata como información
 personal sensible sobre la salud. La finalidad es entregarte el producto que compraste y, si lo usas, las
 funciones de amigos; no usamos ni revelamos la información sensible para nada más.</p>
-<p><strong>No</strong> hemos vendido ni compartido información personal, y no la usamos para
-publicidad conductual entre contextos. No vendemos a sabiendas la información personal de menores de
+<p><strong>No</strong> vendemos información personal por dinero. En la versión gratis, los identificadores
+del dispositivo y las interacciones con anuncios que recibe Google pueden contar como "compartir" para
+publicidad conductual entre contextos según la ley de California. Para excluirte, borra el ID de publicidad
+en los ajustes de Android; en el iPhone ese identificador nunca está disponible para la app. Tus ánimos y
+tus datos de salud no se comparten nunca para publicidad. No vendemos a sabiendas la información personal de menores de
 16 años. Tienes derecho a saber, a borrar, a corregir y a no sufrir discriminación por ejercer esos
 derechos. Escribe a <a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a>.</p>
 
 <h2>Do Not Track</h2>
-<p>MoodTraker no te sigue entre apps ni entre webs, así que no hay ningún comportamiento de
-seguimiento que cambiar en respuesta a una señal Do Not Track.</p>
+<p>MoodTraker no responde a señales Do Not Track: las envían los navegadores y las apps no las reciben.
+Para limitar la personalización de los anuncios, usa las opciones de <a href="#anuncios">Anuncios</a>.</p>
 
 <h2>Cambios</h2>
 <p>Si esta política cambia, la fecha de arriba cambia con ella. Los cambios que afecten a lo que sale
