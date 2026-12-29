@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodTraker: year in pixels and daily mood tracker for iPhone and Android</title>
+<link rel="canonical" href="https://mood.baltajmn.dev/app/">
+<meta name="description" content="MoodTraker is a mood tracker for iPhone and Android: one tap a day, one colored square each, and your whole year in pixels.">
+<style>
+  :root {
+    --bg: #FBF8F3;
+    --surface: #FFFFFF;
+    --ink: #39352E;
+    --muted: #8B8479;
+    --line: #E3DCD1;
+    --accent: #4A8371;
+    --m5: #EDDC98;
+    --m4: #B6D6AB;
+    --m3: #DCD3C4;
+    --m2: #B4B8EC;
+    --m1: #97A9CE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17150F;
+      --surface: #201D16;
+      --ink: #ECE5D9;
+      --muted: #9C9486;
+      --line: #3A352B;
+      --accent: #8FC9B6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 20px 96px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+
+  h1 {
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+  }
+
+  /* The five mood colours are the whole vocabulary of the app: one square per day, one colour per
+     mood. Repeating the strip here is the only decoration the page gets. */
+  .strip { display: flex; gap: 5px; margin: 0 0 24px; }
+  .strip span {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: block;
+  }
+  .strip span:nth-child(1) { background: var(--m5); }
+  .strip span:nth-child(2) { background: var(--m4); }
+  .strip span:nth-child(3) { background: var(--m3); }
+  .strip span:nth-child(4) { background: var(--m2); }
+  .strip span:nth-child(5) { background: var(--m1); }
+
+  h2 {
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 46px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  h2::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--m3);
+    flex: none;
+  }
+  h2:nth-of-type(5n+1)::before { background: var(--m5); }
+  h2:nth-of-type(5n+2)::before { background: var(--m4); }
+  h2:nth-of-type(5n+3)::before { background: var(--m3); }
+  h2:nth-of-type(5n+4)::before { background: var(--m2); }
+  h2:nth-of-type(5n)::before   { background: var(--m1); }
+
+  h3 { font-size: 1rem; font-weight: 600; margin: 26px 0 6px; }
+  p, li { color: var(--ink); }
+  .lede { color: var(--muted); margin: 0 0 6px; }
+  .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 30px; }
+  .nav { margin: 0 0 34px; font-size: 0.9rem; }
+  .nav a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+  .nav a:hover { text-decoration: underline; }
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 26px 0;
+  }
+  .box p:first-child { margin-top: 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); }
+  code {
+    background: var(--line);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 72px 0 44px; }
+  footer { color: var(--muted); font-size: 0.88rem; margin-top: 52px; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "MoodTraker",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "iOS, Android",
+   "url": "https://mood.baltajmn.dev/app/",
+   "description": "MoodTraker is a mood tracker for iPhone and Android: one tap a day, one colored square each, and your whole year in pixels.",
+   "sameAs": [
+    "https://apps.apple.com/app/id6819302341",
+    "https://play.google.com/store/apps/details?id=com.baltajmn.mood"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I make a year in pixels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Draw a grid with twelve columns, one for each month, and 31 rows, one for each day. Pick about five moods and give each one a color. Write that key next to the grid. Cross out the dates that do not exist, such as February 30. Each evening, fill in the square for that day. MoodTraker is the phone version: one tap a day, and the whole year sits on one screen, with your own mood names and colors."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What app lets me log my mood with one tap a day?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MoodTraker does, on iPhone and Android. Tap a face on the home screen widget and the day is logged, without opening the app. There is no diary to keep: it asks how today went and builds a calendar of colored squares. You start with five moods and can change their names and colors. It works without an account. You can add one more for free, and MoodTraker Pro adds as many as you want."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I show my therapist how my mood has been this month?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bring one page with a mark for each day, a key, and a short line about the days that stood out. Rate each day at about the same time, so the days are easier to compare. MoodTraker makes this as a monthly PDF report on your phone: your mood day by day, how your moods split and the average of each tag. Your notes go in only if you choose. Viewing it is free; saving and sharing it need Pro."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+
+<h1>MoodTraker: your year in pixels</h1>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<p>MoodTraker is a mood tracker and mood calendar for iPhone and Android. You tap once a day, each day gets a colored square, and by December you see your whole year on one screen. It works without an account.</p>
+<p><a href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-home&amp;mt=8">App Store</a> &nbsp; <a href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dmood.baltajmn.dev%26utm_medium%3Dweb%26utm_campaign%3Dweb-home">Google Play</a></p>
+
+<h2>How do I make a year in pixels?</h2>
+<p>Draw a grid with twelve columns, one for each month, and 31 rows, one for each day.</p>
+<ol>
+  <li>Pick about five moods and give each one a color.</li>
+  <li>Write that key next to the grid.</li>
+  <li>Cross out the dates that do not exist, such as February 30.</li>
+  <li>Each evening, fill in the square for that day.</li>
+</ol>
+<p>MoodTraker is the phone version: one tap a day, and the whole year sits on one screen, with your own mood names and colors.</p>
+<h2>What app lets me log my mood with one tap a day?</h2>
+<p>MoodTraker does, on iPhone and Android. Tap a face on the home screen widget and the day is logged, without opening the app. There is no diary to keep: it asks how today went and builds a calendar of colored squares. You start with five moods and can change their names and colors. It works without an account. You can add one more for free, and MoodTraker Pro adds as many as you want.</p>
+<h2>How can I show my therapist how my mood has been this month?</h2>
+<p>Bring one page with a mark for each day, a key, and a short line about the days that stood out. Rate each day at about the same time, so the days are easier to compare. MoodTraker makes this as a monthly PDF report on your phone: your mood day by day, how your moods split and the average of each tag. Your notes go in only if you choose. Viewing it is free; saving and sharing it need Pro.</p>
+
+<footer>
+<p><a href="/">Privacy policy</a></p>
+<p><a href="https://baltajmn.dev/">More apps by BaltaJmn</a></p>
+</footer>
+
+</main>
+</body>
+</html>
