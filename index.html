@@ -125,7 +125,7 @@
 <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <p class="lede">MoodTraker is a mood tracker: one square per day, a whole year on one screen.</p>
 <p>Get MoodTraker on the <a href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-home&amp;mt=8">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dmood.baltajmn.dev%26utm_medium%3Dweb%26utm_campaign%3Dweb-home">Google Play</a>.</p>
-<p class="updated">Last updated: 22 December 2026</p>
+<p class="updated">Last updated: 29 December 2026</p>
 <p class="nav"><a href="#es">Español</a><a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a></p>
 
 <div class="box">
@@ -134,7 +134,7 @@ your notes, your tags, your photos and your voice notes are files on your phone.
 of them, with one exception that you choose and can switch off at any time: if you create an optional
 account to see your friends' mood and let them see yours, the face and the colour of the days you
 choose to share are kept on our server for a day or two. Notes, tags, photos and the names of your
-moods never leave your phone. Uninstalling the app deletes your files; deleting your account deletes
+moods are never sent to us: they only leave your phone in the backups you or your phone make. Uninstalling the app deletes your files; deleting your account deletes
 what is on the server. From version 1.21 the free version shows ads from Google; the ads software
 never receives your moods, notes, tags, photos, sleep or steps, and Pro removes the ads.</p>
 </div>
@@ -150,7 +150,7 @@ this storage even if you use the optional account described below.</p>
 <h3>Photos</h3>
 <p>When you attach a photo to a mood, Android's or iOS's own picker hands the app that one image, and
 the app copies it into its private storage so it can draw it in the year grid and on share cards.
-The copy never leaves your device. <strong>MoodTraker never reads your photo library</strong>: it
+The copy is never sent to us; it only leaves your phone in the backups described below. <strong>MoodTraker never reads your photo library</strong>: it
 only ever receives the single image you chose in the system picker, and it does not ask for gallery
 permission.</p>
 
@@ -220,7 +220,8 @@ covered by the European Commission's Standard Contractual Clauses.</p>
 <h3>Seeing your friends' mood (optional account)</h3>
 <p>Everything above works without an account. Only seeing your friends' mood, and letting them see
 yours, asks you to sign in, with <strong>Sign in with Apple</strong> or <strong>Google</strong>, and only
-when you open that part of the app. If you never do, nothing in this section applies to you.</p>
+when you open that part of the app. If you never do, nothing in this section applies to you, except for the
+notification token on Android explained below.</p>
 <p>When you use it we store, on our server: the identifier and the email address that Apple or Google
 give us when you sign in (with Apple you may choose a private relay address), the <strong>name you
 choose to show</strong>, your friend code, your friends and friend requests, the people you block, the
@@ -251,7 +252,9 @@ account. It is handed to <strong>Google</strong> (Firebase Cloud Messaging, on A
 <strong>Apple</strong> (Apple Push Notification service, on iPhone) to deliver each notification,
 together with its text, which includes the chosen name of the person who caused it. It never says how
 anyone is feeling. The token is deleted when you sign out or delete your account. If you turn
-notifications off for MoodTraker, nothing is shown.</p>
+notifications off for MoodTraker, nothing is shown. On Android, Google's
+notification software gets that token when the app starts, also without an account, so Google then knows an
+identifier of this installation; we receive it only once you sign in.</p>
 <p>You can change your name, choose when to share, block and unblock people, sign out and <strong>delete
 your account at any time from the app</strong> (Settings, Friends, Delete account; also at
 <a href="delete.html">mood.baltajmn.dev/delete.html</a>). Deleting it removes your name, friends, blocks,
@@ -298,8 +301,8 @@ phone's Android settings; apps then get a string of zeros instead of the ID.</p>
 <h3>Nothing else</h3>
 <p>MoodTraker contains no analytics SDK and no crash-reporting SDK of our own. We do not build profiles
 and we do not sell your personal information for money. The app reaches the network only to check your
-purchase status, to send the anonymous counters described above, to show ads in the free version and, if
-you use it, to see and share your mood with friends.</p>
+purchase status, to send the anonymous counters described above, to show ads in the free version, on
+Android to get the notification token and, if you use it, to see and share your mood with friends.</p>
 
 <h2>Permissions the app asks for</h2>
 <div class="wrap">
@@ -389,7 +392,7 @@ device will also be described in the app's release notes.</p>
 <h1 id="es">Política de privacidad de MoodTraker</h1>
 <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <p class="lede">MoodTraker es un registro de ánimo: un cuadrado por día, el año entero en una pantalla.</p>
-<p class="updated">Última actualización: 22 de diciembre de 2026</p>
+<p class="updated">Última actualización: 29 de diciembre de 2026</p>
 <p class="nav"><a href="#en">English</a><a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a></p>
 
 <div class="box">
@@ -398,7 +401,7 @@ tus etiquetas, tus fotos y tus notas de voz son ficheros de tu teléfono. No pod
 excepción que eliges tú y que puedes apagar cuando quieras: si creas una cuenta opcional para ver el
 ánimo de tus amigos y que ellos vean el tuyo, la cara y el color de los días que decides compartir se
 guardan en nuestro servidor uno o dos días. Las notas, las etiquetas, las fotos y los nombres de tus
-ánimos no salen nunca de tu teléfono. Desinstalar la app borra tus ficheros; borrar tu cuenta borra lo
+ánimos no se nos envían nunca: solo salen de tu teléfono en las copias que hacéis tú o tu teléfono. Desinstalar la app borra tus ficheros; borrar tu cuenta borra lo
 que hay en el servidor. Desde la versión 1.21 la versión gratis muestra anuncios de Google; el software
 de anuncios no recibe nunca tus ánimos, notas, etiquetas, fotos, sueño ni pasos, y Pro quita los
 anuncios.</p>
@@ -416,7 +419,7 @@ almacenamiento aunque uses la cuenta opcional que se describe abajo.</p>
 <h3>Fotos</h3>
 <p>Cuando pones una foto en un ánimo, el selector del propio sistema le entrega a la app esa única
 imagen, y la app la copia a su almacenamiento privado para poder dibujarla en la cuadrícula del año
-y en las tarjetas para compartir. La copia no sale del dispositivo. <strong>MoodTraker no lee tu
+y en las tarjetas para compartir. La copia no se nos envía nunca; solo sale del teléfono en las copias de seguridad que se describen más abajo. <strong>MoodTraker no lee tu
 galería</strong>: solo recibe la imagen que tú eliges en el selector, y no pide permiso de galería.</p>
 
 <h3>Notas de voz (micrófono)</h3>
@@ -482,7 +485,8 @@ Europeo están cubiertas por las Cláusulas Contractuales Tipo de la Comisión E
 <h3>Ver el ánimo de tus amigos (cuenta opcional)</h3>
 <p>Todo lo anterior funciona sin cuenta. Solo ver el ánimo de tus amigos, y que ellos vean el tuyo, te
 pide iniciar sesión, con <strong>Iniciar sesión con Apple</strong> o <strong>Google</strong>, y solo
-cuando abres esa parte de la app. Si no lo haces nunca, nada de esta sección te afecta.</p>
+cuando abres esa parte de la app. Si no lo haces nunca, nada de esta sección te afecta, salvo el identificador
+de notificaciones en Android que se explica más abajo.</p>
 <p>Cuando lo usas guardamos en nuestro servidor: el identificador y el correo electrónico que Apple o
 Google nos dan al iniciar sesión (con Apple puedes elegir una dirección de reenvío privada), el
 <strong>nombre que eliges mostrar</strong>, tu código de amistad, tus amigos y solicitudes de amistad, las
@@ -514,7 +518,9 @@ notificaciones</strong> de tu teléfono. Se entrega a <strong>Google</strong> (F
 en Android) o a <strong>Apple</strong> (servicio de notificaciones push de Apple, en iPhone) para hacer
 llegar cada aviso, junto con su texto, que incluye el nombre elegido de la persona que lo provoca. Nunca
 dice cómo está nadie. El identificador se borra al cerrar sesión o al borrar tu cuenta. Si desactivas
-las notificaciones de MoodTraker, no se muestra nada.</p>
+las notificaciones de MoodTraker, no se muestra nada. En Android, el software
+de notificaciones de Google pide ese identificador al abrir la app, también sin cuenta, así que Google conoce
+un identificador de esta instalación; nosotros solo lo recibimos cuando inicias sesión.</p>
 <p>Puedes cambiar tu nombre, elegir cuándo compartir, bloquear y desbloquear, cerrar sesión y
 <strong>borrar tu cuenta cuando quieras desde la app</strong> (Ajustes, Amigos, Borrar cuenta; también
 en <a href="delete.html">mood.baltajmn.dev/delete.html</a>). Al borrarla se eliminan al momento del
@@ -564,8 +570,8 @@ quieras en los ajustes de Android de tu teléfono; las apps reciben entonces una
 <h3>Nada más</h3>
 <p>MoodTraker no lleva SDK de analítica ni de informes de fallos propios. No hacemos perfiles y no
 vendemos tu información personal por dinero. La app toca la red solo para comprobar el estado de tu
-compra, para enviar los contadores anónimos descritos arriba, para mostrar anuncios en la versión gratis
-y, si lo usas, para ver y compartir tu ánimo con tus amigos.</p>
+compra, para enviar los contadores anónimos descritos arriba, para mostrar anuncios en la versión gratis,
+en Android para pedir el identificador de notificaciones y, si lo usas, para ver y compartir tu ánimo con tus amigos.</p>
 
 <h2>Permisos que pide la app</h2>
 <div class="wrap">
